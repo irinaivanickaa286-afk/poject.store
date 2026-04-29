@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liga Project Management | Официальный сайт</title>
+    <style>
+        /* БАЗОВЫЕ НАСТРОЙКИ */
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background-color: #050505;
+            color: #e5e5e5;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ГЛАВНЫЙ ЭКРАН */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .subtitle {
+            color: #00d4ff;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* СЕКЦИЯ НАВЫКОВ (УМНЫЕ СЛОВА) */
+        .skills-container {
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            margin-bottom: 50px;
+        }
+
+        .skill-card {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover { border-color: #00d4ff; }
+
+        .skill-card h3 { color: #00d4ff; margin-top: 0; font-size: 1.1rem; }
+        .skill-card p { font-size: 0.9rem; color: #888; margin: 0; }
+
+        /* КНОПКА ЗАКАЗА */
+        .btn-main {
+            background: #00d4ff;
+            color: #000;
+            padding: 18px 45px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        .btn-main:hover { box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); transform: translateY(-3px); }
+
+        /* МОДАЛЬНОЕ ОКНО (ВИЗИТКА) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(8px);
+            justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+
+        .business-card {
+            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            width: 400px;
+            padding: 40px;
+            border-radius: 2px; /* Строгий квадратный стиль */
+            border-left: 5px solid #00d4ff;
+            text-align: left;
+            position: relative;
+        }
+
+        .business-card h2 { color: #fff; margin: 0; font-size: 1.8rem; }
+        .business-card .role { color: #00d4ff; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 30px; display: block; }
+        .business-card .invite-text { color: #ccc; margin-bottom: 30px; font-style: italic; }
+
+        .vk-button {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .vk-button:hover { background: #00d4ff; }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 20px;
+            color: #444;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DANIIL LIGA</h1>
+        <div class="subtitle">Professional Project Management & IT-Solutions</div>
+
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>Agile & Scrum</h3>
+                <p>Управление итерациями, приоритизация бэклога и проведение ретроспектив для максимизации KPI команды.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Roadmap Planning</h3>
+                <p>Стратегическое планирование архитектуры проекта и контроль дедлайнов на всех этапах жизненного цикла.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Stakeholder Management</h3>
+                <p>Эффективная коммуникация с заказчиками и минимизация рисков при изменении требований проекта.</p>
+            </div>
+        </div>
+
+        <button class="btn-main" onclick="openModal()">Заказать проект</button>
+    </header>
+
+    <!-- Твоя визитка -->
+    <div class="modal-overlay" id="modal">
+        <div class="business-card">
+            <span class="close-modal" onclick="closeModal()">[ ЗАКРЫТЬ ]</span>
+            <h2>Даниил Лига</h2>
+            <span class="role">PROJECT MANAGER</span>
+            
+            <p class="invite-text">Наш менеджер Даниил Лига готов обсудить ваш проект. Напишите ему для уточнения деталей и запуска разработки.</p>
+
+            <a href="https://vk.com" target="_blank" class="vk-link vk-button">ОТПРАВИТЬ ЗАПРОС В ВК</a>
+        </div>
+    </div>
+
+    <script>
+        function openModal() { document.getElementById('modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+    </script>
+
+</body>
+</html>
